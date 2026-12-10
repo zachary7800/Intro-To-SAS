@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_hw3_warehouse_stack",
+  "source_file": "Homework 3.sas",
+  "source_blob_sha": "daf188752f3d423507f23df7faf9d92bee2a8e07",
+  "source_commit": "8a048b55bc822cd7d6c36d565f68e980b1e67abd",
+  "notes": "Course homework; external data files and libname replaced by inline datalines/mock tables, analysis steps unchanged."
+}

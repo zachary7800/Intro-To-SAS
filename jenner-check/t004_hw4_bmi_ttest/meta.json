@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_hw4_bmi_ttest",
+  "source_file": "Homework 4.sas",
+  "source_blob_sha": "45af00d194047f5452446a0dc63f62dffc6c9738",
+  "source_commit": "8a048b55bc822cd7d6c36d565f68e980b1e67abd",
+  "notes": "Course homework; external data files and libname replaced by inline datalines/mock tables, analysis steps unchanged."
+}

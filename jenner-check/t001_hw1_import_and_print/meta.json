@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_hw1_import_and_print",
+  "source_file": "Homework 1.sas",
+  "source_blob_sha": "9c8a2920f96cb61e47653ac71a8e63bbe9f88ed8",
+  "source_commit": "8a048b55bc822cd7d6c36d565f68e980b1e67abd",
+  "notes": "Course homework; external data files and libname replaced by inline datalines/mock tables, analysis steps unchanged."
+}

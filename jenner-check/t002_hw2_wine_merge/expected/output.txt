@@ -1,0 +1,12 @@
+                                                   The Jenner System             04:12 Thursday, December 10, 2026     1
+
+                                            Score                     Score
+                               Obs    id      A      Age    Gender      B      Difference
+
+                                1     w1      12      25      F          9          3
+                                2     w2      10      31      M         11         -1
+                                3     w3      13      47      F         12          1
+                                4     w4       .       .                 8          .
+                                5     w5      12      29      F         11          1
+                                6     w6      11      38      M         10          1
+

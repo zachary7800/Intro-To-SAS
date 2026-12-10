@@ -1,0 +1,114 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* stand-in for the course's STATS725.winea / STATS725.wineb tables */
+5          libname STATS725 '.';
+NOTE: Library STATS725 assigned path=..
+6          data STATS725.winea;
+7          input id $ taster $ appearance $ aroma $ taste $ aftertaste $;
+8          datalines;
+15         ;
+16         run;
+
+NOTE: The data set STATS725.WINEA has 6 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+17         data STATS725.wineb;
+18         input id $ appearance $ aroma $ taste $ aftertaste $;
+19         datalines;
+26         ;
+27         run;
+
+NOTE: The data set STATS725.WINEB has 6 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+28
+29         libname STATS725 '.';
+NOTE: Library STATS725 assigned path=..
+30
+31         data wineA;
+32         set STATS725.winea;
+33         ScoreA = appearance + aroma + taste + aftertaste;
+34         Age = substr(taster,1,2)+0;
+35         Gender = substr(taster,3,1);
+36         if Taste in ('0','1','2','3','4') then output;
+37         keep id taster appearance aroma taste aftertaste scorea age gender;
+38         run;
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      33:10   33:23   33:31   33:39
+
+NOTE: There were 6 observations read from the data set STATS725.WINEA.
+NOTE: The data set WORK.WINEA has 5 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+39
+40         data wineB;
+41         set STATS725.wineb;
+42         ScoreB = appearance + aroma + taste + aftertaste;
+43         if Taste in ('0','1','2','3','4') and Aroma in ('0','1','2','3','4') then output;
+44         keep id appearance aroma taste aftertaste scoreb;
+45         run;
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      42:10   42:23   42:31   42:39
+
+NOTE: There were 6 observations read from the data set STATS725.WINEB.
+NOTE: The data set WORK.WINEB has 6 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+46
+47         data bothwine;
+48         merge winea wineb;
+49         by id;
+50         Difference = scorea-scoreb;
+51         keep id scorea scoreb age gender difference;
+52         run;
+NOTE: Missing values were generated as a result of performing an operation on missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1 at 50:20
+
+NOTE: There were 5 observations read from the data set WORK.WINEA.
+NOTE: There were 6 observations read from the data set WORK.WINEB.
+NOTE: The data set WORK.BOTHWINE has 6 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+53
+54         proc print data=bothwine;
+55
+56         proc sgplot data=bothwine;
+
+NOTE: There were 6 observations read from the data set WORK.BOTHWINE.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+57         scatter X=scoreb Y=difference / group=Gender;
+58         run;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.13 seconds
+      cpu time            0.12 seconds
+      
+
+59
+60
+61
+62
+63
+64

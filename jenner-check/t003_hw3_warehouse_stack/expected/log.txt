@@ -1,0 +1,132 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* stand-in for the sheet that PROC IMPORT reads from WarehouseD.xlsx */
+5          data WarehouseD;
+6          length ShipID $ 4 City $ 11;
+7          input ShipID $ Received : yymmdd10. Shipped : yymmdd10. City $ ZipCode;
+8          format received shipped yymmdds10.;
+9          datalines;
+12         ;
+13         run;
+
+NOTE: The data set WORK.WAREHOUSED has 2 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+14
+15         data WarehouseA;
+16         infile datalines firstobs=2;
+17         input ShipID $ Received : yymmdd10. Shipped : yymmdd10. Address & $24.;
+18         City = scan(Address,1,',');
+19         ZipCode = scan(Address,-1,' ')+0;
+20         Warehouse = 'A';
+21         format received shipped yymmdds10.;
+22         keep ShipID Received Shipped City ZipCode Warehouse;
+23         datalines;
+28         ;
+29         run;
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+
+NOTE: The data set WORK.WAREHOUSEA has 3 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+30
+31         data WarehouseB;
+32         infile datalines firstobs=2;
+33         input ShipID $ Received : yymmdd10. Shipped : yymmdd10. City $11. ZipCode;
+34         Warehouse = 'B';
+35         format received shipped yymmdds10.;
+36         datalines;
+41         ;
+42         run;
+
+NOTE: The data set WORK.WAREHOUSEB has 3 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+43
+44         data WarehouseC;
+45         infile datalines firstobs=2 dlm='09'x;
+46         input ShipID $ Received : yymmdd10. Shipped : yymmdd10. ZipCode City & $12.;
+47         Warehouse = 'C';
+48         format received shipped yymmdds10.;
+49         datalines;
+53         ;
+54         run;
+
+NOTE: The data set WORK.WAREHOUSEC has 2 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+55
+56         data WarehouseAll;
+57         set warehousea warehouseb warehousec warehoused;
+58         if Warehouse in (' ') then Warehouse = 'D';
+59         ProcessDays = shipped - received;
+60         run;
+
+NOTE: There were 3 observations read from the data set WORK.WAREHOUSEA.
+NOTE: There were 3 observations read from the data set WORK.WAREHOUSEB.
+NOTE: There were 2 observations read from the data set WORK.WAREHOUSEC.
+NOTE: There were 2 observations read from the data set WORK.WAREHOUSED.
+NOTE: The data set WORK.WAREHOUSEALL has 10 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+61
+62         data threedaysorless;
+63         set warehouseall;
+64         if ProcessDays in (1,2,3) then output;
+65         label shipped = 'Ship Date' received = 'Receive Date';
+66         proc sort data=threedaysorless;
+
+NOTE: There were 10 observations read from the data set WORK.WAREHOUSEALL.
+NOTE: The data set WORK.THREEDAYSORLESS has 6 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+67         by received;
+68         run;
+NOTE: There were 6 observations read from the data set WORK.THREEDAYSORLESS.
+NOTE: The data set WORK.THREEDAYSORLESS has 6 observations and 7 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+69
+70         proc print label data=threedaysorless;
+71         run;
+
+NOTE: There were 6 observations read from the data set WORK.THREEDAYSORLESS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+72
+73         proc freq data=warehouseall;
+74         	table processdays;
+75         run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+76         /*Proportion is the cumuluative propotion on the third line of this table, this was the best
+77         I could figure out*/

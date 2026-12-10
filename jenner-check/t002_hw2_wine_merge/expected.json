@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-10T04:12:27.762860Z",
+  "_captured_run_id": "r_9ab97911e85046c7900bc050499b02fb",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set STATS725.WINEA has 6 observations and 6 variables.",
+    "NOTE: The data set STATS725.WINEB has 6 observations and 5 variables.",
+    "NOTE: There were 6 observations read from the data set STATS725.WINEA.",
+    "NOTE: The data set WORK.WINEA has 5 observations and 9 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

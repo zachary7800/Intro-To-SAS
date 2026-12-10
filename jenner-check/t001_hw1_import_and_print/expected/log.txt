@@ -1,0 +1,204 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          libname STATS725 '.';
+NOTE: Library STATS725 assigned path=..
+5
+6          /*Question 1*/
+7          data STATS725.Crops;
+8          infile datalines firstobs=2;
+9          input Group $ Value;
+10         datalines;
+18         ;
+19         run;
+
+NOTE: The data set STATS725.CROPS has 6 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+20
+21         data first5crops;
+22         set STATS725.Crops (obs=5);
+23         run;
+
+NOTE: There were 5 observations read from the data set STATS725.CROPS.
+NOTE: The data set WORK.FIRST5CROPS has 5 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+24
+25         proc print data=first5crops;
+26         run;
+
+NOTE: There were 5 observations read from the data set WORK.FIRST5CROPS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+27
+28         /*Question 2*/
+29         data Crops2;
+30         infile datalines firstobs=2 obs=6 dlm='09'x;
+31         input Group $ Value;
+32         datalines;
+40         ;
+41         run;
+
+NOTE: The data set WORK.CROPS2 has 5 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+42
+43         proc print data=Crops2;
+44         run;
+
+NOTE: There were 5 observations read from the data set WORK.CROPS2.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+45
+46         /*Question 3*/
+47         data Crops3;
+48         infile datalines firstobs=2;
+49         input GroupA GroupB GroupC GroupD GroupE;
+50         datalines;
+55         ;
+56         run;
+
+NOTE: The data set WORK.CROPS3 has 3 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+57
+58         data Crops4 (keep=Group Yield);
+59         set Crops3;
+60         Group = 'A';
+61         Yield = GroupA;
+62         output;
+63         Group = 'B';
+64         Yield = GroupB;
+65         output;
+66         Group = 'C';
+67         Yield = GroupC;
+68         output;
+69         Group = 'D';
+70         Yield = GroupD;
+71         output;
+72         Group = 'E';
+73         Yield = GroupE;
+74         output;
+75         run;
+
+NOTE: There were 3 observations read from the data set WORK.CROPS3.
+NOTE: The data set WORK.CROPS4 has 15 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+76
+77         proc print data=Crops4;
+78         run;
+
+NOTE: There were 15 observations read from the data set WORK.CROPS4.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+79
+80         /*Question 4*/
+81         data Donors;
+82         infile datalines firstobs=2;
+83         input Donor & $15. Class & $10. Donation comma7. Date & DATE9.;
+84         format Donation dollar7. Date MMDDYY10.;
+85         datalines;
+90         ;
+91         run;
+
+NOTE: The data set WORK.DONORS has 3 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+92
+93         proc print data=Donors;
+94         run;
+
+NOTE: There were 3 observations read from the data set WORK.DONORS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+95
+96         /*Question 5*/
+97         data Hours;
+98         infile datalines dlm='09'x;
+99         input Name $ Hours @@;
+100        datalines;
+103        ;
+104        run;
+
+NOTE: The data set WORK.HOURS has 4 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+105
+106        proc print data=Hours;
+107        run;
+
+NOTE: There were 4 observations read from the data set WORK.HOURS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+108
+109        /*Question 6*/
+110        data Pines;
+111        input Plot $ cyc $ ngpine;
+112        datalines;
+118        run;
+
+NOTE: The data set WORK.PINES has 5 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+119
+120        proc print data=Pines;
+121        title 'Zach Smith';
+122        run;
+
+NOTE: There were 5 observations read from the data set WORK.PINES.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+123
+124
+125
+126
+127
+128
+129
+130
+131
