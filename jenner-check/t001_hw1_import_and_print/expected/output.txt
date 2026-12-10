@@ -1,0 +1,67 @@
+                                                   The Jenner System             04:12 Thursday, December 10, 2026     1
+
+                                                 Obs    Group    Value
+
+                                                  1       A       10.2
+                                                  2       A       11.5
+                                                  3       B        9.8
+                                                  4       B       12.1
+                                                  5       C       13.4
+
+                                                   The Jenner System             04:12 Thursday, December 10, 2026     2
+
+                                                 Obs    Group    Value
+
+                                                  1       A       10.2
+                                                  2       A       11.5
+                                                  3       B        9.8
+                                                  4       B       12.1
+                                                  5       C       13.4
+
+                                                   The Jenner System             04:12 Thursday, December 10, 2026     3
+
+                                                 Obs    Group    Yield
+
+                                                   1      A       1.1
+                                                   2      B       2.2
+                                                   3      C       3.3
+                                                   4      D       4.4
+                                                   5      E       5.5
+                                                   6      A       1.2
+                                                   7      B       2.1
+                                                   8      C       3.4
+                                                   9      D       4.3
+                                                  10      E       5.6
+                                                  11      A       1.0
+                                                  12      B       2.3
+                                                  13      C       3.2
+                                                  14      D       4.5
+                                                  15      E       5.4
+
+                                                   The Jenner System             04:12 Thursday, December 10, 2026     4
+
+                                   Obs    Donor      Class     Donation          Date
+
+                                    1     Ann Lee    Senior      $1,250    05/05/2020
+                                    2     Bob Ray    Junior        $300    06/17/2021
+                                    3     Cy Wong    Alumni      $2,000    01/01/2019
+
+                                                   The Jenner System             04:12 Thursday, December 10, 2026     5
+
+                                                  Obs    Name    Hours
+
+                                                   1     Ann       12
+                                                   2     Bob        8
+                                                   3     Cy        15
+                                                   4     Dee        9
+
+                                                       Zach Smith                04:12 Thursday, December 10, 2026     6
+
+                                              Obs    Plot    cyc    ngpine
+
+                                               1     7        4      1.30
+                                               2     8        4      4.67
+                                               3     160      4      6.87
+                                               4     257      5      1.48
+                                               5     160      5      1.68
+

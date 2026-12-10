@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-10T04:12:29.020688Z",
+  "_captured_run_id": "r_64fdac9fcf0b41308dfc2320cdd9b370",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.WAREHOUSED has 2 observations and 5 variables.",
+    "NOTE: The data set WORK.WAREHOUSEA has 3 observations and 6 variables.",
+    "NOTE: The data set WORK.WAREHOUSEB has 3 observations and 6 variables.",
+    "NOTE: The data set WORK.WAREHOUSEC has 2 observations and 6 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

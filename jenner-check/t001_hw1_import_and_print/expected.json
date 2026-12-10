@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-10T04:12:25.481416Z",
+  "_captured_run_id": "r_ef9031f6ecb54fab8e88e0f21a0b6016",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set STATS725.CROPS has 6 observations and 2 variables.",
+    "NOTE: There were 5 observations read from the data set STATS725.CROPS.",
+    "NOTE: The data set WORK.FIRST5CROPS has 5 observations and 2 variables.",
+    "NOTE: There were 5 observations read from the data set WORK.FIRST5CROPS."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
